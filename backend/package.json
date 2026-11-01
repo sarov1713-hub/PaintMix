@@ -1,0 +1,9 @@
+{
+  "name": "paintmix-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PaintMix Lab — моделирование и оптимизация смешивания ЛКМ",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": { "chart.js": "^4.5.1", "express": "^5.1.0" }
+}

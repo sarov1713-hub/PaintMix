@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Виртуальная лаборатория моделирования и оптимизации приготовления лакокрасочных материалов">
+<title>PaintMix Lab — виртуальная лаборатория</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/vendor/chart.umd.js" defer>
+</script>
+<script src="/script.js" defer>
+</script>
+</head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="#home">
+<span class="brand-icon">P<span>m</span>
+</span>
+<span>PaintMix <b>Lab</b>
+<small>ВИРТУАЛЬНАЯ ЛАБОРАТОРИЯ</small>
+</span>
+</a>
+<div class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+<nav aria-label="Основная навигация">
+<a href="#home" class="active">
+<span>01</span> Обзор лаборатории</a>
+<a href="#theory">
+<span>02</span> Теория процесса</a>
+<a href="#model">
+<span>03</span> Математическая модель</a>
+<a href="#simulation">
+<span>04</span> Моделирование</a>
+<a href="#visualization">
+<span>05</span> Визуализация</a>
+<a href="#optimization">
+<span>06</span> Оптимизация</a>
+<a href="#report">
+<span>07</span> Результаты и выводы</a>
+</nav>
+<div class="sidebar-note">
+<span class="status-dot">
+</span> УЧЕБНЫЙ СТЕНД<br>
+<strong>Fullstack-разработка</strong>
+<small>Лабораторная работа № 2</small>
+</div>
+</aside>
+<main>
+<header class="topbar">
+<span>Лабораторная работа <b>/ 02</b>
+</span>
+<span class="server-status" id="server-status">Подключение к серверу…</span>
+</header>
+<div class="content">
+<section id="home" class="page active" aria-labelledby="home-title">
+<div class="eyebrow">ИНЖЕНЕРНЫЙ ПРАКТИКУМ <span>●</span> МОДЕЛИРОВАНИЕ ПРОЦЕССОВ</div>
+<div class="hero-grid">
+<div class="hero-copy">
+<h1 id="home-title">Точная модель.<br>
+<span>Однородный результат.</span>
+</h1>
+<p class="lead">Моделирование и оптимизация процесса приготовления лакокрасочных материалов.</p>
+<p>Исследуйте процесс смешивания, найдите баланс качества и энергозатрат и выберите эффективный режим работы установки.</p>
+<a href="#simulation" class="button primary">Начать моделирование ↗</a>
+<a href="#theory" class="text-link">Изучить теорию →</a>
+<div class="hero-tags">
+<span>Node.js + Express</span>
+<span>Математическая модель</span>
+<span>Chart.js</span>
+</div>
+</div>
+<div class="plant-card">
+<div class="card-heading">
+<span>СМЕСИТЕЛЬНАЯ УСТАНОВКА</span>
+<span class="live-badge">Схема процесса</span>
+</div>
+<svg class="plant" viewBox="0 0 520 400" role="img" aria-labelledby="plant-title plant-desc">
+<title id="plant-title">Схема смешивания смолы и растворителя</title>
+<desc id="plant-desc">Два входных потока поступают в ёмкость с вращающейся мешалкой; готовая смесь выходит снизу.</desc>
+<defs>
+<linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1">
+<stop stop-color="#7edbd9"/>
+<stop offset="1" stop-color="#36aebd"/>
+</linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M24 0H0V24" fill="none" stroke="#e1ecf1" stroke-width="1"/>
+</pattern>
+</defs>
+<rect width="520" height="400" fill="url(#grid)"/>
+<path d="M85 80V145H185M435 80V145H335" class="pipe"/>
+<path d="M260 325V365H420" class="pipe"/>
+<path d="m410 357 10 8-10 8" fill="none" stroke="#3caeb4" stroke-width="3"/>
+<text x="85" y="46" text-anchor="middle" class="svg-label">Смола</text>
+<text x="85" y="65" text-anchor="middle" class="svg-small">Входной поток G₁</text>
+<text x="435" y="46" text-anchor="middle" class="svg-label">Растворитель</text>
+<text x="435" y="65" text-anchor="middle" class="svg-small">Входной поток G₂</text>
+<rect x="155" y="130" width="210" height="195" rx="40" fill="#fff" stroke="#9bb8c7" stroke-width="3"/>
+<path d="M160 218Q205 205 260 218T360 218V283Q360 320 322 320H198Q160 320 160 282Z" fill="url(#liquid)" opacity=".85"/>
+<ellipse cx="260" cy="218" rx="100" ry="12" fill="#a4e7e2"/>
+<path d="M260 106V278" stroke="#52798b" stroke-width="8"/>
+<rect x="239" y="80" width="42" height="38" rx="8" fill="#2267ca"/>
+<path d="M250 91H270M250 98H270M250 105H270" stroke="#98c6ff" stroke-width="2"/>
+<g class="impeller">
+<ellipse cx="260" cy="267" rx="65" ry="13" fill="#1b7b92"/>
+<path d="M215 258 305 276M215 276 305 258" stroke="#e0fcff" stroke-width="5"/>
+</g>
+<path d="M184 325V347M336 325V347" stroke="#9bb8c7" stroke-width="8"/>
+<circle cx="121" cy="145" r="6" fill="#2267ca"/>
+<circle cx="397" cy="145" r="6" fill="#29a6ad"/>
+<text x="350" y="393" class="svg-small">Готовая лакокрасочная смесь</text>
+<text x="260" y="191" text-anchor="middle" class="svg-small">Смешивание компонентов</text>
+</svg>
+<div class="plant-footer">
+<span>
+<i class="status-dot">
+</i> Идеальное перемешивание</span>
+<span>Смола + растворитель → ЛКМ</span>
+</div>
+</div>
+</div>
+<div class="section-label">
+<h2>От параметров — к решению</h2>
+<span>Три шага исследования</span>
+</div>
+<div class="three-grid steps">
+<article class="card">
+<span class="step-number">01 / ИССЛЕДОВАТЬ</span>
+<h3>Задайте условия</h3>
+<p>Выберите скорость мешалки, продолжительность процесса и требуемую однородность.</p>
+<a href="#simulation">Перейти к расчёту ↗</a>
+</article>
+<article class="card">
+<span class="step-number">02 / СРАВНИТЬ</span>
+<h3>Увидьте закономерности</h3>
+<p>Изучите графики качества смеси и результаты пяти вычислительных экспериментов.</p>
+<a href="#visualization">Открыть графики ↗</a>
+</article>
+<article class="card">
+<span class="step-number">03 / ОПТИМИЗИРОВАТЬ</span>
+<h3>Найдите лучший режим</h3>
+<p>Минимизируйте условные энергозатраты с учётом ограничений времени и качества.</p>
+<a href="#optimization">Найти оптимум ↗</a>
+</article>
+</div>
+<div class="info-strip">
+<span>ЦЕЛЬ РАБОТЫ</span>
+<p>Освоить построение математической модели технологического процесса и исследовать влияние управляющих параметров на качество смеси и расход энергии.</p>
+</div>
+</section>
+<section id="theory" class="page" aria-labelledby="theory-title">
+<div class="eyebrow">ОСНОВЫ ПРОЦЕССА</div>
+<h1 id="theory-title">Как получается однородная смесь</h1>
+<p class="lead">От свойств компонентов — к управлению технологическим процессом.</p>
+<div class="two-grid">
+<article class="card">
+<span class="step-number">01 / МАТЕРИАЛЫ</span>
+<h2>Что мы смешиваем</h2>
+<p>Лакокрасочные материалы образуют защитные и декоративные покрытия после нанесения и высыхания. Смола служит плёнкообразующим компонентом, растворитель регулирует вязкость. Реальные рецептуры могут также содержать пигменты, наполнители и добавки.</p>
+<p>Смешивание распределяет компоненты по объёму и уменьшает различия локального состава. Однородность важна для воспроизводимости свойств покрытия.</p>
+</article>
+<article class="card">
+<span class="step-number">02 / УСТАНОВКА</span>
+<h2>Как работает мешалка</h2>
+<p>Вращающийся рабочий орган передаёт жидкости механическую энергию и создаёт циркуляцию. Потоки переносят компоненты между частями ёмкости. В проточной модели смола и растворитель поступают непрерывно, а выходной расход равен сумме входных.</p>
+<p>Допущения концентрационной модели: постоянный объём, идеальное перемешивание, согласованные единицы расходов и отсутствие реакции.</p>
+</article>
+<article class="card">
+<span class="step-number">03 / КАЧЕСТВО</span>
+<h2>Скорость и время</h2>
+<p>В учебной модели рост скорости или длительности смешивания повышает однородность. При приближении к 100% прирост качества замедляется. Параметр k описывает интенсивность достижения однородности.</p>
+<p>На реальном оборудовании интенсивность зависит также от вязкости, геометрии и объёма. Здесь объём фиксируется как характеристика опыта, но в заданные формулы H и E не входит.</p>
+</article>
+<article class="card">
+<span class="step-number">04 / ЭФФЕКТИВНОСТЬ</span>
+<h2>Зачем нужна оптимизация</h2>
+<p>Энергия затрачивается на движение жидкости и преодоление вязкого сопротивления. В заданной условной модели энергия пропорциональна квадрату скорости и времени.</p>
+<p>Максимальная скорость не означает минимальные затраты. Оптимизатор ищет режим, который достигает требуемого качества с наименьшей условной энергией. Модель предназначена для обучения, её энергия не выражена в кВт·ч.</p>
+</article>
+</div>
+</section>
+<section id="model" class="page" aria-labelledby="model-title">
+<div class="eyebrow">ФОРМУЛЫ И ИДЕНТИФИКАЦИЯ</div>
+<h1 id="model-title">Математическая модель</h1>
+<p class="lead">Две независимые задачи: однородность смеси и концентрация растворителя.</p>
+<div class="two-grid">
+<article class="card">
+<h2>Однородность и энергия</h2>
+<div class="formula">H(t, n) = 100 · (1 − e<sup>−knt</sup>)</div>
+<div class="formula">E(n, t) = 0,0001 · n² · t</div>
+<div class="formula">t<sub>цель</sub> = −ln(1 − H<sub>цель</sub>/100) / (k · n)</div>
+<p>H — однородность, %; n — скорость, об/мин; t — время, мин; k &gt; 0 — коэффициент интенсивности (1/оборот); e — основание натурального логарифма. E — условные единицы энергии.</p>
+<p>При H<sub>цель</sub> = 0 минимальное время достижения цели равно нулю, но режим ограничен t ≥ 1 мин. При цели 100% конечного времени нет.</p>
+</article>
+<article class="card">
+<h2>Материальный баланс</h2>
+<div class="formula">(G₁C₁ + G₂C₂)dt = GCdt + VdC</div>
+<div class="formula">G = G₁ + G₂; P = (G₁C₁ + G₂C₂)/G</div>
+<div class="formula">T = V/G; T · dC/dt + C = P</div>
+<div class="formula">C(t) = C₀e<sup>−t/T</sup> + P(1 − e<sup>−t/T</sup>)</div>
+<p>G₁, G₂, G — расходы, л/мин; V — объём, л; C₀, C₁, C₂, C, P — концентрации, %; T — постоянная времени, мин. За время T проходит около 63,2% полного изменения концентрации.</p>
+</article>
+</div>
+<article class="card block">
+<span class="step-number">ПРОТОЧНАЯ ЁМКОСТЬ</span>
+<h2>Динамика концентрации</h2>
+<form id="concentration-form">
+<div class="three-grid" id="concentration-fields">
+</div>
+<button class="button primary" type="submit">Построить график</button>
+</form>
+<div class="feedback" id="concentration-message" role="status">
+</div>
+<div class="two-grid">
+<div class="metrics compact" id="concentration-results">
+</div>
+<div class="chart-container">
+<canvas id="concentration-chart" aria-label="Концентрация растворителя во времени" role="img">
+</canvas>
+</div>
+</div>
+</article>
+<article class="card block">
+<span class="step-number">МЕТОД НАИМЕНЬШИХ КВАДРАТОВ</span>
+<h2>Идентификация коэффициентов</h2>
+<div class="formula">A₁ · dC/dt + A₂ · C = Pᵢ</div>
+<p>Введите по строкам: время (мин), концентрация (%) и воздействие Pᵢ (%). Разделяйте числа пробелами или точкой с запятой; десятичный разделитель — точка. Производная рассчитывается по трём соседним точкам с учётом неравномерного шага.</p>
+<form id="identify-form">
+<label for="identify-data">Экспериментальные данные</label>
+<textarea id="identify-data" rows="7" spellcheck="false">0 0 0&#10;1 1 7&#10;2 4 20&#10;3 9 39&#10;4 16 64</textarea>
+<div class="actions">
+<button class="button primary" type="submit">Определить A₁ и A₂</button>
+<button class="button secondary" type="button" id="identify-example">Загрузить учебный пример</button>
+</div>
+</form>
+<p class="muted">Учебный пример: C = t² и Pᵢ = 4t + 3t². Ожидается A₁ = 2, A₂ = 3; значения вычисляются из введённых строк.</p>
+<div class="feedback" id="identify-message" role="status">
+</div>
+<div id="identify-results">
+</div>
+</article>
+</section>
+<section id="simulation" class="page" aria-labelledby="simulation-title">
+<div class="eyebrow">ВЫЧИСЛИТЕЛЬНЫЙ ЭКСПЕРИМЕНТ</div>
+<h1 id="simulation-title">Управляйте процессом</h1>
+<p class="lead">Измените параметры — сервер рассчитает качество смеси и затраты энергии.</p>
+<div class="simulation-grid">
+<article class="card">
+<div class="card-heading">
+<h2>Параметры смешивания</h2>
+<span class="live-badge">Авторасчёт</span>
+</div>
+<form id="mix-form">
+<div id="mix-fields">
+</div>
+<div class="actions">
+<button class="button primary" type="submit">Рассчитать</button>
+<button class="button secondary" type="reset">Сбросить параметры</button>
+</div>
+</form>
+<p class="muted">Объём фиксируется в протоколе. В заданных формулах однородности и энергии он не участвует.</p>
+</article>
+<div>
+<div class="feedback" id="mix-message" role="status">
+</div>
+<div class="metrics" id="mix-results">
+</div>
+<article class="card block">
+<h3>Границы модели</h3>
+<p>100–500 об/мин · 1–20 мин · k &gt; 0</p>
+<p class="muted">Однородность 100% — предельное значение. Энергия измеряется в условных единицах.</p>
+</article>
+</div>
+</div>
+</section>
+<section id="visualization" class="page" aria-labelledby="visualization-title">
+<div class="eyebrow">АНАЛИЗ ЗАВИСИМОСТЕЙ</div>
+<h1 id="visualization-title">Процесс в графиках</h1>
+<p class="lead">Графики используют текущие параметры моделирования. Наведите курсор на кривую, чтобы увидеть значения.</p>
+<a class="text-link" href="#simulation">Изменить параметры →</a>
+<div class="two-grid block">
+<article class="card">
+<h2>Однородность от времени</h2>
+<p class="muted" id="time-chart-caption">
+</p>
+<div class="chart-container">
+<canvas id="time-chart" aria-label="Однородность от времени" role="img">
+</canvas>
+</div>
+</article>
+<article class="card">
+<h2>Однородность от скорости</h2>
+<p class="muted" id="speed-chart-caption">
+</p>
+<div class="chart-container">
+<canvas id="speed-chart" aria-label="Однородность от скорости" role="img">
+</canvas>
+</div>
+</article>
+</div>
+<article class="card block">
+<h2>Сравнение пяти режимов</h2>
+<p class="muted">Каждая кривая заканчивается в момент завершения соответствующего опыта.</p>
+<div class="chart-container wide">
+<canvas id="comparison-chart" aria-label="Сравнение режимов смешивания" role="img">
+</canvas>
+</div>
+</article>
+</section>
+<section id="optimization" class="page" aria-labelledby="optimization-title">
+<div class="eyebrow">ПОИСК ЭФФЕКТИВНОГО РЕЖИМА</div>
+<h1 id="optimization-title">Качество с меньшими затратами</h1>
+<p class="lead">Минимизируем E при H ≥ H<sub>цель</sub>, 100 ≤ n ≤ 500 и 1 ≤ t ≤ 20.</p>
+<article class="card">
+<div class="section-label">
+<div>
+<h2>Оптимизация текущего режима</h2>
+<p id="optimization-input" class="muted">
+</p>
+</div>
+<button class="button primary" id="optimize-button" type="button">Оптимизировать ↗</button>
+</div>
+<a href="#simulation" class="text-link">Настроить исходные параметры →</a>
+<div class="feedback" id="optimization-message" role="status">
+</div>
+<div id="optimization-results">
+</div>
+</article>
+<article class="card block">
+<h2>Как ищется минимум</h2>
+<p>Для каждой скорости находится минимальное время достижения цели. Время меньше 1 мин заменяется на 1 мин, время больше 20 мин исключается. Затем сравниваются энергии допустимых режимов.</p>
+<p>Перебор с шагом 1 об/мин дополнен точной границей n = −ln(1 − H<sub>цель</sub>/100)/(20k). Скорость и время в итоговом решении непрерывны. На участке t = a/n энергия равна 0,0001·a·n, а при t = 1 — 0,0001·n². Обе функции возрастают: минимум находится на левой допустимой границе.</p>
+<p>Экономия показывается только при достижении цели исходным режимом. Сравнение энергий режимов разного качества не является оценкой экономии.</p>
+</article>
+</section>
+<section id="report" class="page" aria-labelledby="report-title">
+<div class="eyebrow">ПРОТОКОЛ ИССЛЕДОВАНИЯ</div>
+<h1 id="report-title">Результаты и выводы</h1>
+<p class="lead">Пять режимов, единые условия и выводы на основе вычисленных результатов.</p>
+<article class="card">
+<div class="section-label">
+<div>
+<h2>Вычислительные эксперименты</h2>
+<p class="muted" id="report-parameters">
+</p>
+</div>
+<button class="button primary" id="experiments-button" type="button">Повторить эксперименты</button>
+</div>
+<div class="feedback" id="report-message" role="status">
+</div>
+<div id="report-results">
+</div>
+</article>
+<article class="card block">
+<h2>Автоматическое заключение</h2>
+<p id="conclusion" class="conclusion">Выполните расчёт для формирования заключения.</p>
+</article>
+</section>
+<footer>
+<span>PaintMix Lab</span>
+<span>Fullstack-разработка · Лабораторная работа № 2</span>
+<span>Учебная математическая модель</span>
+</footer>
+</div>
+</main>
+</body>
+</html>
