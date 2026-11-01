@@ -64,10 +64,12 @@ npm start
 
 Тогда адрес приложения — http://localhost:3001.
 
-После публикации проект можно клонировать по HTTPS-ссылке репозитория:
+Репозиторий проекта: [sarov1713-hub/PaintMix](https://github.com/sarov1713-hub/PaintMix).
+
+Клонирование и запуск:
 
 ```powershell
-git clone <HTTPS-ссылка-репозитория> PaintMix
+git clone https://github.com/sarov1713-hub/PaintMix.git
 cd PaintMix\backend
 npm ci
 npm start
