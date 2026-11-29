@@ -1,0 +1,6 @@
+{
+  "temperature": [20, 60],
+  "speed": [100, 500],
+  "time": [1, 20],
+  "concentration": [25, 65]
+}

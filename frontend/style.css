@@ -213,5 +213,40 @@ footer{flex-wrap:wrap;font-size:8px}
 .metric-value{overflow-wrap:anywhere}
 .section-label>div{min-width:0;overflow-wrap:anywhere}
 
+.sidebar{overflow-y:auto}
+.srs-nav-start{margin-top:8px;border-top:1px solid var(--line)}
+.workspace-link{margin-left:auto;margin-right:18px;font-weight:600}
+.srs-page{font-size:1rem}
+.srs-page .card p,.srs-page label,.srs-page .button{font-size:.9rem}
+.srs-page caption{caption-side:top;text-align:left;font-size:.92rem;font-weight:600;margin:16px 0 8px}
+.srs-page tbody th{background:none;color:var(--ink);font-size:inherit;text-transform:none;letter-spacing:normal}
+.srs-page [hidden],.srs-symbols{display:none}
+.srs-flow,.srs-loop{display:flex;align-items:center;gap:4px;margin-bottom:18px}
+.srs-flow button,.srs-loop>span:not(.srs-signal){flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;background:#f6faff;color:#315976;font-size:.85rem}
+.srs-flow button{align-self:stretch;min-height:75px;overflow-wrap:break-word}
+.srs-flow button:hover,.srs-flow button[aria-pressed=true]{border-color:var(--blue);background:#eaf2ff;color:#174f9e}
+.srs-arrow{width:24px;height:14px;flex:none;color:var(--blue);display:block}
+.srs-loop>span:not(.srs-signal){border-color:#cbe6e7;background:#f2fbfa}
+.srs-loop b{display:block;color:#177777}
+.srs-loop .srs-arrow{color:var(--teal)}
+.srs-stage-detail{border-left:3px solid var(--teal);padding:8px 12px;background:#f2f8fa;border-radius:4px}
+.srs-questions details+details{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
+.srs-questions summary{cursor:pointer;color:var(--blue);font-weight:600}
+.srs-questions p{margin:8px 0 0}
+@media(max-width:1050px){
+  .srs-flow{display:grid;grid-template-columns:minmax(0,1fr)}
+  .srs-flow button{min-height:auto;text-align:left}
+  .srs-flow .srs-arrow{transform:rotate(90deg);justify-self:center}
+}
+@media(max-width:850px){
+  .srs-nav-start{margin-top:0;border-top:0;border-left:1px solid var(--line)}
+  .srs-page>.two-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .srs-loop{flex-direction:column;align-items:stretch}
+  .srs-loop .srs-signal{align-self:center}
+  .srs-loop .srs-arrow{transform:rotate(90deg)}
+}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }

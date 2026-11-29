@@ -56,7 +56,7 @@ mixFields.forEach(([name, label, min, max, step, slider]) => buildField('mix-fie
 ].forEach(([name, label, min, max]) => buildField('concentration-fields', 'conc', name, label, concentrationDefaults[name], min, max, 'any'));
 
 function parameters() { return Object.fromEntries(Object.keys(defaults).map(name => [name, $(`mix-${name}`).valueAsNumber])); }
-function drawChart(id, datasets, xTitle, yTitle, maxY) {
+function drawChart(id, datasets, xTitle, yTitle, maxY, minY = 0) {
   if (typeof Chart === 'undefined') throw new Error('Не удалось загрузить Chart.js. Переустановите зависимости и обновите страницу.');
   if (charts[id]) charts[id].destroy();
   charts[id] = new Chart($(id), {
@@ -67,7 +67,7 @@ function drawChart(id, datasets, xTitle, yTitle, maxY) {
       plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 7, font: { size: 10 } } },
         tooltip: { callbacks: { label: context => `${context.dataset.label}: ${format(context.parsed.y, 5)}` } } },
       scales: { x: { type: 'linear', title: { display: true, text: xTitle }, grid: { color: '#edf2f6' } },
-        y: { min: 0, ...(maxY ? { max: maxY } : {}), title: { display: true, text: yTitle }, grid: { color: '#edf2f6' } } }
+        y: { min: minY ?? undefined, ...(maxY ? { max: maxY } : {}), title: { display: true, text: yTitle }, grid: { color: '#edf2f6' } } }
     }
   });
 }
@@ -196,6 +196,7 @@ function navigate() {
   const id = [...document.querySelectorAll('.page')].some(p => p.id === requested) ? requested : 'home';
   document.querySelectorAll('.page').forEach(page => { const active = page.id === id; page.classList.toggle('active', active); page.hidden = !active; });
   document.querySelectorAll('nav a').forEach(a => { const active = a.hash === `#${id}`; a.classList.toggle('active', active); if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('workspace-label').innerHTML = id.startsWith('srs3') ? 'Самостоятельная работа <b>/ 03</b>' : 'Лабораторная работа <b>/ 02</b>';
   requestAnimationFrame(() => Object.values(charts).forEach(chart => chart.resize()));
   window.scrollTo({ top: 0, behavior: 'instant' });
 }

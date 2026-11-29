@@ -16,3 +16,8 @@ Desktop.ini
 .vscode/
 coverage/
 test-results/
+.venv/
+__pycache__/
+*.py[cod]
+ml/models/*.joblib
+ml/models/*.pending
