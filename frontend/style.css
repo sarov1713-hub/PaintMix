@@ -221,6 +221,27 @@ footer{flex-wrap:wrap;font-size:8px}
 .srs-page caption{caption-side:top;text-align:left;font-size:.92rem;font-weight:600;margin:16px 0 8px}
 .srs-page tbody th{background:none;color:var(--ink);font-size:inherit;text-transform:none;letter-spacing:normal}
 .srs-page [hidden],.srs-symbols{display:none}
+.srs-title-sheet{
+  display:grid;
+  gap:clamp(1.5rem,4vw,3rem);
+  padding:clamp(1.25rem,4vw,3rem);
+  text-align:center;
+  background:#fff;
+  border:1px solid var(--line);
+  border-top:3px solid var(--blue);
+  border-radius:11px;
+  box-shadow:0 5px 24px #23476a06;
+}
+.srs-title-sheet p{margin:0;color:var(--ink)}
+.srs-title-sheet .srs-title-university{max-width:38rem;justify-self:center;font-weight:600}
+.srs-title-subject{max-width:47rem;justify-self:center}
+.srs-title-subject h1{margin:0 0 .75rem;font-size:clamp(1.4rem,3vw,2.1rem);letter-spacing:normal}
+.srs-title-subject p{font-size:clamp(1rem,2vw,1.125rem)}
+.srs-title-credits{display:grid;gap:.25rem;justify-self:end;margin:0;text-align:right}
+.srs-title-credits dt,.srs-title-credits dd{display:inline;margin:0}
+.srs-title-credits dt{font-weight:600;margin-inline-end:.35em}
+.srs-title-location{font-weight:600}
+#srs3-report .two-grid>*{min-width:0}
 .srs-flow,.srs-loop{display:flex;align-items:center;gap:4px;margin-bottom:18px}
 .srs-flow button,.srs-loop>span:not(.srs-signal){flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;background:#f6faff;color:#315976;font-size:.85rem}
 .srs-flow button{align-self:stretch;min-height:75px;overflow-wrap:break-word}
